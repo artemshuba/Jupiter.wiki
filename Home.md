@@ -3,7 +3,7 @@ Jupiter is a micro framework library that simplifies development of UWP apps. It
 
 **Why not just use Template10?**
 
-Template10 is a great library but I found it too excessive for my projects. It contains many things that I never use but doesn't contains some things that I use very often.
+Template10 is a great library but I found it too excessive for my projects. It contains many things that I never use but doesn't contain some things that I use very often.
 Jupiter does not contain many features and controls from Template10. So if you need for example Hamburger Menu control you should better to use Template10.
 
 # Getting started
