@@ -70,3 +70,49 @@ This is a place where commands should be initialized. It will be called automati
 There is a NavigationService provided to each ViewModel to navigate between pages. You can pass any objects as a parameter to target page. If you want to prevent navigating back (for example you are navigating from the Login page to the Main page) you can use `clearHistory: true` param of Navigate method.
 
 Sometimes you may need to access to NavigationService globally. You can use `JupiterApp.Current.NavigationService` property for this.
+
+**Indication of long running tasks**
+
+You will often need to show user indication that your app is doing some job (like loading data from the web). Jupiter provides `OperationToken` concept for this.
+
+#### Here is an example of using Operation tokens:
+````csharp
+public MainViewModel()
+{
+    RegisterTasks("data"); //first we need to declare our task by the key. We will use this key later in XAML
+
+    LoadData();
+}
+
+private async void LoadData()
+{
+    var o = TaskStarted("data"); //before sending requests we indicate that our task has been started
+
+    try
+    {
+         await Task.Delay(2000); //simulate web request
+    }
+    catch (Exception)
+    {
+         o.Error = "An error occurred while loading data"; //if there will be any exception we will show error message
+    }
+    finally
+    {
+         o.Finish(); //at the end we indicate that task has been finished
+    }
+}
+````
+
+#### Now we will build a simple UI showing progress indicator while loading data:
+````xaml
+<!-- 
+LoadingIndicator is a control provided by Jupiter.
+It provides IsBusy and Error properties which we bind to our token by the key. 
+-->
+<controls:LoadingIndicator IsBusy="{Binding Operations[data].IsWorking}" Error="{Binding Operations[data].Error}">
+    <!-- This content will be displayed after loading, until then you will see the loading indicator -->
+    <Grid>
+       <TextBlock Text="Data loaded!"/>
+    </Grid>
+</controls:LoadingIndicator>
+````
