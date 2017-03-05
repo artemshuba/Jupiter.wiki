@@ -15,7 +15,7 @@ How easy is to start building app with Jupiter?
 
 #### Here is contents of the App.xaml.cs for minimal UWP Jupiter app:
 ````csharp
-sealed partial class App : JupiterApp
+sealed partial class App : Jupiter.Application.JupiterApp
 {
    public override void OnStart(StartKind startKind, IActivatedEventArgs args)
    {
@@ -25,3 +25,6 @@ sealed partial class App : JupiterApp
 ````
 
 That's it. Pretty simple, isn't it?
+
+# NuGet package
+Since currently I'm is the only one user of this library it's not published to NuGet yet. If there will be requests I will do it.
