@@ -51,7 +51,7 @@ public string Title
    set 
    { 
        if (Set(ref _title, value))
-           IsSaveButtonEnabled = true; //enable button only if title was changed
+           IsSaveButtonEnabled = true; //enable button only if title has changed
    }
 }
 ````
