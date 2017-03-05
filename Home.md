@@ -19,7 +19,7 @@ sealed partial class App : Jupiter.Application.JupiterApp
 {
    public override void OnStart(StartKind startKind, IActivatedEventArgs args)
    {
-      NavigationService.Navigate(typeof(MainPage));`
+      NavigationService.Navigate(typeof(MainPage));
    }
 }
 ````
